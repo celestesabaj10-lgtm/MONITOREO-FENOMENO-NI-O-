@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alturas de Ríos y Clima · Subsecretaría de Asuntos Hídricos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-emerald-50 text-slate-800 min-h-screen font-sans">
+
+  <!-- Encabezado institucional -->
+  <header class="bg-emerald-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <p class="text-emerald-200 text-xs uppercase tracking-widest font-semibold">Municipalidad de Resistencia</p>
+        <h1 class="text-2xl sm:text-3xl font-bold">Subsecretaría de Asuntos Hídricos</h1>
+        <p class="text-emerald-100 text-sm mt-1">Monitoreo de los ríos Paraná y Paraguay · Pronóstico SMN</p>
+      </div>
+      <div class="bg-emerald-800/80 border border-emerald-700 rounded-xl px-4 py-2 text-xs">
+        <span class="text-emerald-300 block">Última actualización automática:</span>
+        <strong id="fecha-actualizacion" class="text-white text-sm">Cargando...</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Tarjeta Clima SMN -->
+    <section class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-emerald-900">🌤️ Servicio Meteorológico Nacional (Resistencia)</h2>
+        <span class="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-medium">Actualización automática</span>
+      </div>
+      <div id="clima-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-emerald-50 rounded-xl p-4">
+          <p class="text-xs text-emerald-700 uppercase">Temperatura</p>
+          <p id="smn-temp" class="text-2xl font-bold text-emerald-950 mt-1">-- °C</p>
+        </div>
+        <div class="bg-emerald-50 rounded-xl p-4">
+          <p class="text-xs text-emerald-700 uppercase">Estado</p>
+          <p id="smn-desc" class="text-lg font-semibold text-emerald-950 mt-1">--</p>
+        </div>
+        <div class="bg-emerald-50 rounded-xl p-4">
+          <p class="text-xs text-emerald-700 uppercase">Humedad</p>
+          <p id="smn-hum" class="text-2xl font-bold text-emerald-950 mt-1">-- %</p>
+        </div>
+        <div class="bg-emerald-50 rounded-xl p-4">
+          <p class="text-xs text-emerald-700 uppercase">Viento</p>
+          <p id="smn-viento" class="text-lg font-semibold text-emerald-950 mt-1">--</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla Río Paraná -->
+    <section class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden">
+      <div class="bg-emerald-800 text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold">🌊 Río Paraná — Alturas (Prefectura Naval)</h2>
+        <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/" target="_blank" class="text-xs underline text-emerald-200 hover:text-white">Ver fuente oficial</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-emerald-50 text-emerald-900 uppercase text-xs">
+            <tr>
+              <th class="px-6 py-3">Puerto</th>
+              <th class="px-6 py-3">Altura (m)</th>
+              <th class="px-6 py-3">Variación</th>
+              <th class="px-6 py-3">Estado</th>
+              <th class="px-6 py-3">Fecha / Hora</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-parana" class="divide-y divide-emerald-100">
+            <tr><td colspan="5" class="px-6 py-6 text-center text-slate-500">Cargando alturas del río Paraná...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tabla Río Paraguay -->
+    <section class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden">
+      <div class="bg-emerald-700 text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold">🌊 Río Paraguay — Alturas (Prefectura Naval)</h2>
+        <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/" target="_blank" class="text-xs underline text-emerald-100 hover:text-white">Ver fuente oficial</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-emerald-50 text-emerald-900 uppercase text-xs">
+            <tr>
+              <th class="px-6 py-3">Puerto</th>
+              <th class="px-6 py-3">Altura (m)</th>
+              <th class="px-6 py-3">Variación</th>
+              <th class="px-6 py-3">Estado</th>
+              <th class="px-6 py-3">Fecha / Hora</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-paraguay" class="divide-y divide-emerald-100">
+            <tr><td colspan="5" class="px-6 py-6 text-center text-slate-500">Cargando alturas del río Paraguay...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-8">
+    Subsecretaría de Asuntos Hídricos · Municipalidad de Resistencia · Datos obtenidos de Prefectura Naval Argentina y SMN.
+  </footer>
+
+  <script>
+    function renderTabla(id, filas) {
+      const tbody = document.getElementById(id);
+      if (!filas || filas.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-6 text-center text-slate-500">Sin datos disponibles aún. Ejecutá el robot desde GitHub Actions.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filas.map(f => `
+        <tr class="hover:bg-emerald-50/60 transition">
+          <td class="px-6 py-3 font-semibold text-emerald-950">${f.puerto}</td>
+          <td class="px-6 py-3 font-bold text-emerald-800">${f.altura !== null ? f.altura.toFixed(2) + ' m' : '-'}</td>
+          <td class="px-6 py-3">${f.variacion}</td>
+          <td class="px-6 py-3">${f.estado}</td>
+          <td class="px-6 py-3 text-slate-500">${f.fecha}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function cargarDatos() {
+      try {
+        const res = await fetch('data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Aún no existe data.json');
+        const data = await res.json();
+
+        document.getElementById('fecha-actualizacion').textContent = data.actualizado || '-';
+
+        if (data.smn) {
+          document.getElementById('smn-temp').textContent = data.smn.temperatura !== null ? `${data.smn.temperatura} °C` : '--';
+          document.getElementById('smn-desc').textContent = data.smn.descripcion || '--';
+          document.getElementById('smn-hum').textContent = data.smn.humedad !== null ? `${data.smn.humedad} %` : '--';
+          document.getElementById('smn-viento').textContent = data.smn.viento || '--';
+        }
+
+        renderTabla('tabla-parana', data.parana);
+        renderTabla('tabla-paraguay', data.paraguay);
+      } catch (e) {
+        document.getElementById('fecha-actualizacion').textContent = 'Pendiente de primera ejecución';
+      }
+    }
+
+    cargarDatos();
+  </script>
+</body>
+</html>
